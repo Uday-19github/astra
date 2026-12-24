@@ -5,6 +5,7 @@ publish = "dist"
 
 [build.environment]
 NODE_VERSION = "24"
+VITE_API_BASE_URL = "https://techvistar-website-lszh.onrender.com"
 
 [[redirects]]
 from = "/*"
