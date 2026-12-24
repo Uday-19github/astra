@@ -58,6 +58,11 @@ cd frontend
 npm ci
 npm run build
 ```
+
+## Netlify deployment
+
+Netlify uses `netlify.toml` to build from `frontend/`, publish `dist/`, and route client-side URLs to the app. Set `VITE_API_BASE_URL` in the Netlify site's environment variables to the deployed HTTPS API origin (without `/api`) before deploying; production builds require it.
+
 ## Current local release
 
 P0 and P1 records, including operational limitations and test results, are in [the tracker](docs/IMPLEMENTATION.md). Use the setup instructions in [RELEASE.md](docs/RELEASE.md) before running either package. No production deployment is included.
