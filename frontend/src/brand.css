@@ -1,0 +1,22 @@
+:root {
+  --brand-primary:#082B55;
+  --brand-secondary:#2563EB;
+  --brand-accent:var(--brand-secondary);
+  --brand-bg:#fff;
+  --brand-surface:#f2f7ff;
+  --brand-text:var(--brand-primary);
+  --brand-muted:#435471;
+  --brand-border:#dce3ee;
+  --brand-button:var(--brand-secondary);
+  --brand-hover:#1649ba;
+  --brand-focus:#2563EB;
+}
+.dark {
+  --brand-bg:#061b35;
+  --brand-surface:#082B55;
+  --brand-text:#fff;
+  --brand-muted:#cadbf4;
+  --brand-border:#34577e;
+  --brand-accent:#96bcff;
+  --brand-focus:#96bcff;
+}

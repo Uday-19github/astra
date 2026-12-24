@@ -1,0 +1,67 @@
+name: TechVistar checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_API_BASE_URL: http://localhost:5018
+      - run: npm audit --audit-level=high
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports: ['127.0.0.1:27017:27017']
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/techvistar_audit
+      CLIENT_URL: http://localhost:8097
+      PORT: 5018
+      BIND_HOST: 127.0.0.1
+      SMOKE_LOCAL: 'yes'
+      DEFAULT_ADMIN_EMAIL: qa@example.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - name: Compiled server and disposable database
+        run: |
+          set -euo pipefail
+          export JWT_ACCESS_SECRET="$(openssl rand -hex 32)"
+          export JWT_REFRESH_SECRET="$(openssl rand -hex 32)"
+          export DEFAULT_ADMIN_PASSWORD="$(openssl rand -hex 30)"
+          export CLOUDINARY_CLOUD_NAME=offline
+          export CLOUDINARY_API_KEY="$(openssl rand -hex 16)"
+          export CLOUDINARY_API_SECRET="$(openssl rand -hex 32)"
+          ALLOW_ADMIN_BOOTSTRAP=yes node dist/database/seedAdmin.js
+          ALLOW_LOCAL_RESEED=yes node dist/database/seedData.js
+          export NODE_ENV=production
+          env -u DEFAULT_ADMIN_PASSWORD node dist/server.js &
+          api=$!
+          trap 'kill "$api" || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5018/api/health
+          npm run test:production
+          node scripts/rehearse-recovery.mjs
+          npm run test:staff

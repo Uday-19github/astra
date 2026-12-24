@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A1A30" />
+    <link rel="icon" type="image/svg+xml" href="/brand/symbol-color.svg" />
+    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>TechVistar | Building Ventures. Enabling Growth.</title>
+    <meta name="description" content="TechVistar is a venture scaling and growth partner. We help founders and businesses build strong foundations, establish meaningful market presence and accelerate growth through technology, strategy and execution." />
+    <meta data-rh="true" property="og:site_name" content="TechVistar" />
+    <meta data-rh="true" property="og:title" content="TechVistar | Building Ventures. Enabling Growth." />
+    <meta data-rh="true" property="og:image" content="https://techvistar.com/brand/social.png" />
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:image" content="https://techvistar.com/brand/social.png" />
+    <meta name="application-name" content="TechVistar" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("techvistar-admin-theme");
+          if (t === "light" || t === "dark" || t === "blue") {
+            document.documentElement.classList.add("admin-theme-" + t);
+            document.documentElement.dataset.adminTheme = t;
+            if (t === "dark") document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

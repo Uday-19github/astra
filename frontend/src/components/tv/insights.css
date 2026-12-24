@@ -1,0 +1,15 @@
+.ins-masthead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.ins-masthead .ip-filters { margin: 0; justify-content: flex-end; }
+.ins-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(40px, 4vw, 56px) clamp(24px, 3vw, 48px); border-top: 1px solid var(--tv-text); padding-top: clamp(28px, 3vw, 40px); }
+.ins-column { display: grid; gap: 22px; align-content: start; }
+.ins-column header { display: grid; gap: 10px; }
+.ins-column header p { font-size: 15px; line-height: 1.6; color: var(--tv-text-2); }
+.ins-slot { min-height: 168px; display: flex; flex-direction: column; justify-content: flex-end; }
+.ins-form { max-width: 520px; }
+.ins-form .tv-btn { justify-self: start; }
+@media (max-width: 1000px) {
+  .ins-masthead { grid-template-columns: 1fr; }
+  .ins-masthead .ip-filters { justify-content: flex-start; }
+  .ins-shelf { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) { .ins-shelf { grid-template-columns: 1fr; } }

@@ -1,0 +1,70 @@
+/* Hero composition */
+.ha { width: 100%; height: auto; display: block; overflow: visible; }
+.ha-grid line { stroke: rgba(10, 26, 48, 0.07); stroke-width: 1; }
+.ha-ground { stroke: var(--tv-ink); stroke-width: 1.5; }
+.ha-tick { stroke: rgba(10, 26, 48, 0.35); stroke-width: 1; }
+
+.ha-block { stroke-width: 1.25; transform-box: fill-box; transform-origin: 50% 100%; }
+.ha-block--fill { fill: var(--tv-navy); stroke: var(--tv-navy); }
+.ha-block--line { fill: var(--tv-paper); stroke: var(--tv-navy); stroke-dasharray: 4 4; }
+.ha-block--accent { fill: var(--tv-blue); stroke: var(--tv-blue); }
+
+.ha-ring { fill: none; stroke: var(--tv-navy); stroke-width: 1.25; transform-box: fill-box; transform-origin: center; }
+.ha-ring--outer { stroke-dasharray: 2 6; stroke-linecap: round; stroke-width: 2; }
+.ha-cross { stroke: var(--tv-navy); stroke-width: 1.25; }
+.ha-core { fill: var(--tv-blue); transform-box: fill-box; transform-origin: center; }
+
+.ha-bar { fill: var(--tv-paper); stroke: var(--tv-navy); stroke-width: 1.25; transform-box: fill-box; transform-origin: 50% 100%; }
+.ha-bar--top { fill: var(--tv-navy); }
+
+.ha-path { fill: none; stroke: var(--tv-blue); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ha-arrow { fill: none; stroke: var(--tv-blue); stroke-width: 2.5; stroke-linecap: square; }
+.ha-labels text { font-family: var(--tv-font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; fill: var(--tv-text-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ha-grid { animation: ha-fade 1.2s var(--tv-ease) both; }
+  .ha-block { animation: ha-rise 0.9s var(--tv-ease) both; animation-delay: calc(250ms + var(--i) * 70ms); }
+  .ha-ring, .ha-cross { animation: ha-scale 1.2s var(--tv-ease) both; animation-delay: 800ms; }
+  .ha-core { animation: ha-scale 0.8s var(--tv-ease) both; animation-delay: 1100ms; }
+  .ha-bar { animation: ha-rise 1s var(--tv-ease) both; animation-delay: calc(1000ms + var(--i) * 90ms); }
+  .ha-path { stroke-dashoffset: 1; animation: ha-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: 1350ms; }
+  .ha-arrow { animation: ha-fade 0.5s var(--tv-ease) both; animation-delay: 2700ms; }
+  .ha-labels { animation: ha-fade 1s var(--tv-ease) both; animation-delay: 1600ms; }
+  /* One slow, low-contrast breathing ring on the position point — the only idle motion. */
+  .ha-ring--outer { animation: ha-scale 1.2s var(--tv-ease) 800ms both, ha-orbit 60s linear 2s infinite; }
+}
+@keyframes ha-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ha-rise { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+@keyframes ha-scale { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes ha-draw { to { stroke-dashoffset: 0; } }
+@keyframes ha-orbit { to { transform: rotate(360deg); } }
+
+/* Hero interaction: hovering a pillar in the ledger brings its zone forward. */
+.ha-build, .ha-position, .ha-scale, .ha-labels text { transition: opacity 0.5s var(--tv-ease); }
+.ha-pulse { fill: var(--tv-blue); }
+.ha--focus .ha-build, .ha--focus .ha-position, .ha--focus .ha-scale, .ha--focus .ha-labels text { opacity: 0.18; }
+.ha--focus-build .ha-build, .ha--focus-build .ha-label--build,
+.ha--focus-position .ha-position, .ha--focus-position .ha-label--position,
+.ha--focus-scale .ha-scale, .ha--focus-scale .ha-label--scale { opacity: 1; }
+.ha--focus .ha-labels text { fill: var(--tv-blue); }
+
+/* Pillar glyphs */
+.pg { width: 48px; height: 48px; display: block; color: var(--pg, var(--tv-navy)); overflow: visible; }
+.pg-fill { fill: currentColor; }
+.pg-line { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.pg--build { --pg: var(--tv-build); }
+.pg--position { --pg: var(--tv-position); }
+.pg--scale { --pg: var(--tv-scale); }
+.tv-section--dark .pg--scale { --pg: var(--tv-sky); }
+
+/* Line field */
+.lf-ring { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; }
+.lf-accent { fill: none; stroke: var(--tv-blue); stroke-width: 1.25; opacity: 0.7; }
+.lf-diag { stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; }
+
+.lf-pulse { fill: none; stroke: var(--tv-sky); stroke-width: 1; opacity: 0; transform-box: view-box; transform-origin: 560px 560px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lf-pulse { animation: lf-pulse 7s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .lf-pulse--late { animation-delay: 3.5s; }
+}
+@keyframes lf-pulse { 0% { opacity: 0.5; transform: scale(0.6); } 100% { opacity: 0; transform: scale(5.2); } }

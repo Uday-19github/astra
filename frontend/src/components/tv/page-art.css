@@ -1,0 +1,152 @@
+/* =========================================================
+   Inner-page motion graphics. Animation only runs under
+   prefers-reduced-motion: no-preference; otherwise each
+   graphic is shown finished.
+   ========================================================= */
+@keyframes pa-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pa-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pa-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes pa-halo { 0% { opacity: 0.55; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes pa-spin { to { transform: rotate(360deg); } }
+
+.pa { width: 100%; max-width: 400px; height: auto; display: block; overflow: visible; margin-top: 8px; }
+.pa text { font-family: var(--tv-font-body); font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; fill: var(--tv-text-2); }
+@media (max-width: 900px) { .pa { max-width: 380px; margin-inline: auto; } }
+
+/* ---------- What We Do: converging capabilities ---------- */
+.sa-orbit { fill: none; stroke: rgba(10, 26, 48, 0.14); stroke-width: 1; stroke-dasharray: 2 7; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.sa-c { --c: var(--tv-build); }
+.sa-c--position { --c: var(--tv-position); }
+.sa-c--scale { --c: var(--tv-scale); }
+.sa-c circle { fill: var(--c); fill-opacity: 0.07; stroke: var(--c); stroke-width: 1.5; }
+.sa-c text { fill: var(--c); }
+.sa-core { fill: var(--tv-blue); transform-box: fill-box; transform-origin: center; }
+.sa-halo { fill: none; stroke: var(--tv-blue); stroke-width: 1.25; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.sa-core-label { fill: var(--tv-blue) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .sa .sa-c { opacity: 0; transition: transform 1.4s var(--tv-ease), opacity 0.9s var(--tv-ease); transition-delay: calc(var(--i) * 140ms); }
+  .sa .sa-c--build { transform: translate(-70px, -36px); }
+  .sa .sa-c--position { transform: translate(70px, -36px); }
+  .sa .sa-c--scale { transform: translate(0, 64px); }
+  .sa.is-in .sa-c { opacity: 1; transform: none; }
+  .sa .sa-core, .sa .sa-core-label { opacity: 0; }
+  .sa.is-in .sa-core { animation: pa-pop 0.6s var(--tv-ease) 1.3s forwards; }
+  .sa.is-in .sa-core-label { animation: pa-fade 0.6s var(--tv-ease) 1.5s forwards; }
+  .sa.is-in .sa-halo { animation: pa-halo 2.6s ease-out 1.8s infinite; }
+  .sa.is-in .sa-orbit { animation: pa-spin 60s linear infinite; }
+}
+
+/* ---------- Industries: one method, many sectors ---------- */
+.io-ring { fill: none; stroke: rgba(10, 26, 48, 0.18); stroke-width: 1.25; stroke-dasharray: 2 6; stroke-linecap: round; }
+.io-ring--inner { stroke-dasharray: none; stroke: rgba(10, 26, 48, 0.12); }
+.io-trio { transform-box: view-box; transform-origin: 260px 190px; }
+.io-p--build { fill: var(--tv-build); }
+.io-p--position { fill: var(--tv-position); }
+.io-p--scale { fill: var(--tv-scale); }
+.io-core { fill: var(--tv-ink); }
+.io-core-label { fill: #fff !important; font-size: 8.5px !important; letter-spacing: 0.18em !important; }
+.io-spoke { stroke: var(--tv-blue); stroke-width: 1.75; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.io-node circle { fill: #fff; stroke: var(--tv-navy); stroke-width: 1.5; transition: fill 0.4s, stroke 0.4s, r 0.4s; }
+.io-node text { font-family: var(--tv-font-display); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; fill: var(--tv-text-2); transition: fill 0.3s; }
+.io-node.is-on circle { fill: var(--tv-blue); stroke: var(--tv-blue); r: 9; }
+.io-node.is-on text { fill: var(--tv-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .io .io-node, .io .io-ring { opacity: 0; }
+  .io.is-in .io-ring { animation: pa-fade 0.9s var(--tv-ease) forwards; }
+  .io.is-in .io-node { animation: pa-fade 0.6s var(--tv-ease) forwards; animation-delay: calc(300ms + var(--i) * 90ms); }
+  .io.is-in .io-trio { animation: pa-spin 14s linear infinite; }
+  .io-spoke { animation: pa-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) both; }
+}
+
+/* ---------- Our Work: challenge → approach → outcome ---------- */
+.wt-line { fill: none; stroke: var(--tv-blue); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wt-dot { fill: var(--tv-blue); }
+.wt-node > circle { fill: #fff; stroke: var(--tv-navy); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.wt-node--out > circle { stroke: var(--tv-blue); stroke-width: 2; }
+.wt-scribble { fill: none; stroke: var(--tv-text-3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.wt-cell { fill: var(--tv-navy); transform-box: fill-box; transform-origin: center; }
+.wt-cell:nth-child(6) { fill: var(--tv-blue); }
+.wt-bar { fill: var(--tv-navy); transform-box: fill-box; transform-origin: 50% 100%; }
+.wt-up { fill: none; stroke: var(--tv-blue); stroke-width: 2; stroke-linecap: square; }
+@media (prefers-reduced-motion: no-preference) {
+  .wt .wt-line, .wt .wt-scribble { stroke-dashoffset: 1; }
+  .wt .wt-node > circle, .wt .wt-node text, .wt .wt-cell, .wt .wt-bar, .wt .wt-up { opacity: 0; }
+  .wt.is-in .wt-node > circle { animation: pa-pop 0.6s var(--tv-ease) forwards; animation-delay: calc(var(--i) * 450ms); }
+  .wt.is-in .wt-node text { animation: pa-fade 0.6s var(--tv-ease) forwards; animation-delay: calc(200ms + var(--i) * 450ms); }
+  .wt.is-in .wt-line { animation: pa-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards; }
+  .wt.is-in .wt-scribble { animation: pa-draw 1.6s ease-in-out 0.3s forwards; }
+  .wt.is-in .wt-cell { animation: pa-pop 0.4s var(--tv-ease) forwards; animation-delay: calc(700ms + var(--j) * 50ms); }
+  .wt.is-in .wt-bar { animation: pa-pop 0.6s var(--tv-ease) forwards; animation-delay: calc(1200ms + var(--j) * 120ms); }
+  .wt.is-in .wt-up { animation: pa-fade 0.5s var(--tv-ease) 1.7s forwards; }
+}
+
+/* ---------- Insights: signal from noise ---------- */
+.is-noise path { fill: none; stroke: rgba(10, 26, 48, 0.1); stroke-width: 1; }
+.is-signal { fill: none; stroke: var(--tv-blue); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.is-scan { stroke: var(--tv-blue); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0; }
+.is-base { stroke: var(--tv-ink); stroke-width: 1.25; }
+.is-pt circle { fill: #fff; stroke: var(--tv-blue); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.is-pt text { font-size: 9.5px !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .is .is-signal { stroke-dashoffset: 1; }
+  .is .is-pt { opacity: 0; }
+  .is.is-in .is-signal { animation: pa-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards; }
+  .is.is-in .is-pt { animation: pa-fade 0.5s var(--tv-ease) forwards; animation-delay: calc(700ms + var(--i) * 260ms); }
+  .is.is-in .is-scan { animation: is-scan 6s linear 2.4s infinite; }
+  .is.is-in .is-noise path { animation: is-jitter 3s ease-in-out infinite alternate; }
+  .is.is-in .is-noise path:nth-child(2) { animation-duration: 3.8s; }
+  .is.is-in .is-noise path:nth-child(3) { animation-duration: 4.6s; }
+}
+@keyframes is-scan { 0% { opacity: 0; transform: translateX(20px); } 8% { opacity: 0.6; } 92% { opacity: 0.6; } 100% { opacity: 0; transform: translateX(460px); } }
+@keyframes is-jitter { to { transform: translateY(6px); } }
+
+/* ---------- Contact: a conversation ---------- */
+.ca-arc { fill: none; stroke: var(--tv-navy); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ca-arc--inner { stroke: rgba(10, 26, 48, 0.15); stroke-dasharray: 3 6; }
+.ca-ground { stroke: var(--tv-ink); stroke-width: 1.25; }
+.ca-out { fill: var(--tv-blue); }
+.ca-back { fill: var(--tv-teal); }
+.ca-node > circle:not(.ca-halo) { fill: var(--tv-navy); transform-box: fill-box; transform-origin: center; }
+.ca-node--tv > circle:not(.ca-halo) { fill: var(--tv-blue); }
+.ca-halo { fill: none; stroke: var(--tv-blue); stroke-width: 1.25; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ca-label { fill: var(--tv-blue) !important; letter-spacing: 0.3em !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .ca .ca-arc:not(.ca-arc--inner) { stroke-dashoffset: 1; }
+  .ca .ca-node, .ca .ca-label { opacity: 0; }
+  .ca.is-in .ca-node { animation: pa-fade 0.6s var(--tv-ease) forwards; animation-delay: calc(var(--i) * 250ms); }
+  .ca.is-in .ca-arc:not(.ca-arc--inner) { animation: pa-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards; }
+  .ca.is-in .ca-label { animation: pa-fade 0.6s var(--tv-ease) 1.4s forwards; }
+  .ca.is-in .ca-node--tv .ca-halo { animation: pa-halo 2.6s ease-out 4.1s infinite; }
+  .ca.is-in .ca-node:not(.ca-node--tv) .ca-halo { animation: pa-halo 2.6s ease-out 5.5s infinite; }
+}
+
+/* ---------- Our Approach: cycling morph in the hero ---------- */
+.pa-morph { margin-top: clamp(36px, 4vw, 56px); }
+.pa-morph .am { background: transparent; }
+.pa-morph .am-svg { max-height: 230px; }
+.pa-morph__dots { display: flex; gap: 6px; margin-top: 14px; }
+.pa-morph__dots button { border: 0; background: none; padding: 8px 2px; cursor: pointer; }
+.pa-morph__dots span { display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--tv-line); transition: background-color 0.3s, width 0.4s var(--tv-ease); }
+.pa-morph__dots [aria-pressed='true'] span { background: var(--tv-blue); width: 48px; }
+.pa-morph__dots button:focus-visible { outline: 2px solid var(--tv-focus); outline-offset: 2px; }
+
+/* ---------- Approach page: stage numbers fill as each stage arrives ---------- */
+.ip-stage__num.tv-reveal {
+  background: linear-gradient(to top, var(--tv-blue) 50%, transparent 50%);
+  background-size: 100% 200%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.ip-stage__num.is-in { background-position: 0 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ip-stage__num.tv-reveal { transition: opacity 0.8s var(--tv-ease), transform 0.9s var(--tv-ease), background-position 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s; }
+}
+
+/* ---------- What We Do: pillar scenes in the sticky column ---------- */
+.ip-pillar__scene { position: relative; max-width: 320px; margin-bottom: 8px; }
+.ip-pillar__scene .tv-index { position: absolute; top: 0; right: 0; color: var(--tv-pillar); }
+
+/* ---------- About ---------- */
+.pa--hero { max-width: 360px; }
+.ip-about-art { margin-top: clamp(32px, 4vw, 56px); max-width: 500px; }

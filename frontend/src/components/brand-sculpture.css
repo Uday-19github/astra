@@ -1,0 +1,35 @@
+.tv-sculpture::before {
+  content:"";position:absolute;inset:79% 10% 4%;
+  background:radial-gradient(ellipse,#0561e34a,#287dff19 41%,transparent 71%);
+}
+.tv-glass{position:relative}
+.tv-glass img{display:block;width:100%;height:auto}
+.astr-accent,.tv-reflection{position:absolute;inset:0}
+.tv-reflection{display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .tv-parallax:not(.astr-static){transition:transform .65s ease-out}
+  .tv-parallax:not(.astr-static) .tv-glass{animation:astr-hover 7s 1.8s ease-in-out infinite}
+  .tv-parallax:not(.astr-static) .astr-navy{animation:astr-align .86s cubic-bezier(.22,.72,.26,1) both}
+  .tv-parallax:not(.astr-static) .astr-accent{animation:astr-insert .8s .28s cubic-bezier(.22,.72,.26,1) both}
+  @supports (mask-image:url("/brand/mask.svg")) or (-webkit-mask-image:url("/brand/mask.svg")){
+    .tv-parallax:not(.astr-static) .tv-reflection{
+      display:block;
+      -webkit-mask:url("/brand/mask.svg") center/contain no-repeat;
+      mask:url("/brand/mask.svg") center/contain no-repeat;
+      background:linear-gradient(112deg,transparent 43%,#bdfaff80 49%,transparent 55%) 100% 0/300% 100%;
+      animation:astr-sheen 1.3s .84s ease-in-out both;
+    }
+  }
+}
+@keyframes astr-align{from{opacity:.3;transform:translate(-2%,2%)}to{opacity:1;transform:none}}
+@keyframes astr-insert{from{opacity:0;transform:translate(5%,-4%)}to{opacity:1;transform:none}}
+@keyframes astr-hover{50%{transform:translateY(-1%)}}
+@keyframes astr-sheen{from{opacity:0;background-position:100% 0}50%{opacity:.7}to{opacity:0;background-position:0 0}}
+
+/* Paint the mobile mark immediately, without waiting for the entry sequence. */
+@media (max-width: 767px) {
+  .tv-parallax:not(.astr-static) :is(.astr-navy,.astr-accent,.tv-reflection,.tv-glass) {
+    animation: none;
+  }
+  .tv-parallax .tv-glass .tv-reflection { display: none; }
+}
